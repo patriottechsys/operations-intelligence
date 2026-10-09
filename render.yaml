@@ -12,7 +12,7 @@ services:
       - key: SECRET_KEY
         generateValue: true
       - key: ANTHROPIC_API_KEY
-        sync: false  # Set manually in dashboard
+        sync: false  # Value comes from Key Vault secret Demo-Apps-Share-API-Key (kv-demo-apps-shared); set it in the Render dashboard
       - key: DATABASE_URL
         sync: false  # Set manually in dashboard (shared Postgres instance)
       - key: PYTHON_VERSION

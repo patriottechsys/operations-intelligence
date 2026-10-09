@@ -24,7 +24,8 @@ AI-powered operational excellence platform - Your Fractional COO.
 pip install -r requirements.txt
 
 # Set environment variables
-export ANTHROPIC_API_KEY=your-key-here
+# ANTHROPIC_API_KEY is the shared key (see "LLM API key" below)
+export ANTHROPIC_API_KEY=$(az keyvault secret show --vault-name kv-demo-apps-shared --name Demo-Apps-Share-API-Key --subscription "Demo Apps" --query value -o tsv)
 export SECRET_KEY=your-secret-key
 
 # Run locally
@@ -34,6 +35,16 @@ python web/app.py
 ## Deployment
 
 Deploy to Render using the included `render.yaml` blueprint.
+
+## LLM API key
+
+The app reads `ANTHROPIC_API_KEY`. The key is optional: without it the AI assistant is disabled and the chat returns a "not available" message. All apps share one key, stored as the secret `Demo-Apps-Share-API-Key` in Azure Key Vault `kv-demo-apps-shared` (subscription "Demo Apps", resource group `rg-demo-apps-shared`). Fetch it with:
+
+```bash
+az keyvault secret show --vault-name kv-demo-apps-shared --name Demo-Apps-Share-API-Key --subscription "Demo Apps" --query value -o tsv
+```
+
+On Render, set `ANTHROPIC_API_KEY` in the dashboard to that value. The model is `claude-sonnet-5-5` (Claude Sonnet 5.5), set in `src/ai_core/claude_client.py`.
 
 ## Part of Fractional C-Suite
 
